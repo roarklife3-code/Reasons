@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 Reasons Why I Love You</title>
+    <style>
+        body { background: #fff5f5; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; margin: 0; padding: 20px; color: #4a4a4a; }
+        .header { margin-bottom: 30px; padding: 20px; }
+        h1 { color: #ff4d6d; font-size: 2.5rem; margin-bottom: 10px; }
+        .envelope-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 15px; max-width: 900px; margin: 0 auto; padding-bottom: 50px; }
+        .envelope { background: #ff4d6d; color: white; padding: 25px 10px; border-radius: 12px; cursor: pointer; transition: all 0.3s ease; font-weight: bold; font-size: 1.2rem; box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3); display: flex; align-items: center; justify-content: center; border: 2px solid transparent; }
+        .envelope:hover { transform: scale(1.1) rotate(3deg); background: #c9184a; border-color: #ffccd5; }
+        .envelope.opened { background: #ffccd5; color: #ff4d6d; box-shadow: none; transform: scale(0.95); }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); align-items: center; justify-content: center; z-index: 1000; backdrop-filter: blur(5px); }
+        .modal-content { background: white; padding: 50px 30px; border-radius: 30px; max-width: 85%; width: 400px; position: relative; border: 5px solid #ff4d6d; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+        #reason-text { font-size: 1.5rem; line-height: 1.4; color: #333; margin: 20px 0; font-style: italic; }
+        #reason-number { color: #ff4d6d; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; }
+        .close-btn { margin-top: 25px; padding: 12px 30px; border: none; background: #ff4d6d; color: white; border-radius: 50px; cursor: pointer; font-weight: bold; font-size: 1rem; transition: 0.3s; }
+        .close-btn:hover { background: #c9184a; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>100 Reasons Why I Love You</h1>
+    <p>Every number holds a reason why you're my favorite person.</p>
+</div>
+
+<div id="grid" class="envelope-grid"></div>
+
+<div id="modal" class="modal" onclick="closeModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <div id="reason-number"></div>
+        <div id="reason-text"></div>
+        <button class="close-btn" onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+<script>
+    const reasons = [
+        "Your smile lights up my day.", "You always know how to make me laugh.", "The way you support my dreams.", "You give the best hugs.", "The way you look at me", "The way you calm my storms", "Your patience", "Your kindness", "Your voice", "The way you say my name", "How you care", "How you stay", "Your honesty", "Your touch", "Your hugs", "Your big heart", "Your late night talks", "How you make things better", "How you understand", "Your warmth", "Your flaws", "The way you remember details", "Your random texts", "Your cute videos", "How you hold my hand", "The way you miss me", "Your possessiveness", "Your dreams", "Your fear of loosing me", "Your protectiveness about me", "The way you make me laugh", "The way you look first thing in the morning", "Your crazy ideas", "How you comfort me", "The way you kiss me", "The way you look in my eyes", "Your little jealousies", "Your shyness", "Your strength", "Your soft heart", "How you micro manage everything", "How you value small things", "How you say - I am here", "How you explain things", "The way you say I love you", "How you open up with me", "The way you sing wrong lyrics", "Your loyalty", "Your attention to me", "Your beautiful hands", "The way you motivate me", "How you accept my flaws", "Your stubbornness", "Your heartbeat", "How you try to fix everything", "The way you give me peace", "Because you are my home", "The way you touch my soul", "The way you laugh with me", "Your courage", "The way you compliment me", "Because you are only mine", "The way you get excited", "The way you pull me closer", "Your sleepy voice", "The way you call me yours", "The way you believe in me", "The way you listen to me", "Because you are sexy", "How you try your best even when its hard", "Your resilience", "How you aren't afraid to be your weird, goofy self with me", "How you defend me", "How you make me feel special everyday", "How you respect my personal space", "How our decisions are always 50-50", "Because you are my bestest friend", "Your forehead kisses", "The way you challenge me", "Your laugh is my absolute favorite thing in the world", "The way you handle my moods", "How you always stay on my side, even when I'm wrong", "The face you make when you are really concentrating on something", "Because you make me feel beautiful", "Because your priority is always me", "How you never give up on us", "The way you cuddle up with me", "How you make me feel like I can take on the whole world", "The way you plan our future", "Because you are my biggest cheerleader", "How you make me feel that I belong with you", "The way you take care of me when I am sick", "Your capacity to love so deeply", "Your willingness to try new things just because I like them", "Your goofy nicknames for me", "The way you value our relationship", "The way you never hide yourself in front of me", "Your selflessness", "How you have made my life a million times better just by being in it", "Simply because you are YOU, and there's no one else like you"
+    ];
+
+    const grid = document.getElementById('grid');
+    const modal = document.getElementById('modal');
+
+    reasons.forEach((reason, index) => {
+        const env = document.createElement('div');
+        env.className = 'envelope';
+        env.innerText = index + 1;
+        env.onclick = () => {
+            document.getElementById('reason-number').innerText = "Reason #" + (index + 1);
+            document.getElementById('reason-text').innerText = reason;
+            modal.style.display = 'flex';
+            env.classList.add('opened');
+        };
+        grid.appendChild(env);
+    });
+
+    function closeModal() { modal.style.display = 'none'; }
+</script>
+
+</body>
+</html>
